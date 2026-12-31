@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kundligpt.in — Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="relative overflow-x-hidden">
+    <!-- Subtle North-Indian Kundli watermark geometry -->
+    <svg class="pointer-events-none fixed -right-24 top-1/2 -translate-y-1/2 w-[560px] h-[560px] opacity-[0.07] text-[var(--foreground)]" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+      <circle cx="300" cy="300" r="286" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 8" />
+      <rect x="88" y="88" width="424" height="424" stroke="currentColor" stroke-width="1.5" />
+      <path d="M88 88L512 512M512 88L88 512" stroke="currentColor" stroke-width="1.2" />
+      <path d="M300 88L512 300L300 512L88 300Z" stroke="currentColor" stroke-width="1.4" />
+      <circle cx="300" cy="300" r="6" fill="currentColor" />
+    </svg>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
+        <div class="flex items-center gap-3">
+          <svg class="w-7 h-7 text-[var(--primary)] shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M4 4L36 36M36 4L4 36" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65" />
+            <path d="M20 4L36 20L20 36L4 20Z" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span class="font-semibold tracking-tight text-sm">kundligpt.in</span>
+        </div>
+
+        <div class="inline-flex items-center rounded-full bg-[var(--card)] border border-[var(--border)] p-1 gap-0.5 text-xs">
+          <button id="btn-en" type="button" onclick="setLang('en')" class="px-3 py-1 rounded-full font-medium transition bg-[var(--primary)] text-[var(--primary-foreground)]">English</button>
+          <button id="btn-hi" type="button" onclick="setLang('hi')" class="px-3 py-1 rounded-full font-medium transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">हिंदी</button>
+        </div>
+      </header>
+
+      <!-- Main Split Layout -->
+      <main class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-10 sm:py-14 items-start">
+        <section class="lg:col-span-7 space-y-7 min-w-0">
+          <div class="space-y-4">
+            <p id="t-eyebrow" class="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+              Domain Available for Purchase
+            </p>
+            <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.04] break-words">
+              kundligpt<span class="text-[var(--primary)]">.in</span>
+            </h1>
+            <p id="t-lead" class="text-base sm:text-lg text-[var(--muted-foreground)] max-w-xl leading-relaxed">
+              This domain is available for purchase. For inquiries, please contact me at +91 7066777889.
+            </p>
+          </div>
+
+          <!-- Phone Display + Copy -->
+          <div class="inline-flex flex-wrap items-center gap-3 px-4 py-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <span id="t-phone-label" class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">WhatsApp / Call</span>
+            <a href="tel:+917066777889" class="font-semibold tabular-nums tracking-wide text-base hover:text-[var(--primary)] transition">+91 7066777889</a>
+            <button id="copy-btn" type="button" onclick="copyPhone()" class="text-xs font-medium px-2.5 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition">
+              Copy
+            </button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3">
+            <a id="wa-link" href="https://wa.me/917066777889?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20domain%20kundligpt.in." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#1fa855] hover:bg-[#198e47] text-white font-semibold text-sm transition w-full sm:w-auto">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z" />
+              </svg>
+              <span id="t-cta-wa">Inquire on WhatsApp</span>
+            </a>
+
+            <a href="tel:+917066777889" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-semibold text-sm transition w-full sm:w-auto">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span id="t-cta-call">Call Directly</span>
+            </a>
+          </div>
+
+          <!-- Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-7 border-t border-[var(--border)]">
+            <div class="space-y-1.5">
+              <div class="text-lg font-semibold text-[var(--primary)] tabular-nums">01</div>
+              <h2 id="t-h1-title" class="text-sm font-semibold">AI + Vedic Brand</h2>
+              <p id="t-h1-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Instant category clarity combining Kundli astrology with modern GPT technology.</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-lg font-semibold text-[var(--primary)] tabular-nums">02</div>
+              <h2 id="t-h2-title" class="text-sm font-semibold">Short &amp; Memorable</h2>
+              <p id="t-h2-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Easy to type, pronounce, and build brand recall across India.</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-lg font-semibold text-[var(--primary)] tabular-nums">03</div>
+              <h2 id="t-h3-title" class="text-sm font-semibold">Direct Ownership</h2>
+              <p id="t-h3-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">Speak directly with the owner on WhatsApp — no broker commission.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Offer Composer Card -->
+        <aside class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-7 space-y-5 min-w-0">
+          <div class="space-y-1">
+            <h2 id="t-form-title" class="text-xl font-semibold">Send an Offer</h2>
+            <p id="t-form-sub" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Your details open directly as a WhatsApp message to +91 7066777889.
+            </p>
+          </div>
+
+          <form onsubmit="submitOffer(event)" class="space-y-4">
+            <div class="space-y-1.5">
+              <label id="t-lbl-name" for="buyer-name" class="block text-xs font-medium text-[var(--muted-foreground)]">Your Name</label>
+              <input id="buyer-name" type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label id="t-lbl-offer" for="offer-amt" class="block text-xs font-medium text-[var(--muted-foreground)]">Offer Amount (Optional)</label>
+              <div class="grid grid-cols-[92px_minmax(0,1fr)] gap-2.5">
+                <select id="offer-cur" class="px-2.5 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]">
+                  <option value="INR (₹)">INR ₹</option>
+                  <option value="USD ($)">USD $</option>
+                </select>
+                <input id="offer-amt" type="number" min="0" step="any" placeholder="e.g. 50000" class="w-full px-3.5 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label id="t-lbl-msg" for="buyer-msg" class="block text-xs font-medium text-[var(--muted-foreground)]">Message</label>
+              <textarea id="buyer-msg" rows="3" placeholder="I would like to discuss purchasing kundligpt.in..." class="w-full px-3.5 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm focus:outline-none focus:border-[var(--primary)] resize-y"></textarea>
+            </div>
+
+            <button id="t-submit" type="submit" class="w-full py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition cursor-pointer">
+              Continue to WhatsApp
+            </button>
+          </form>
+
+          <p id="preview-toast" class="hidden text-xs rounded-lg px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] break-words"></p>
+
+          <p id="t-note" class="text-xs text-[var(--muted-foreground)] text-center leading-relaxed">
+            No form data is stored on any server. Fast, direct transfer available upon agreement.
+          </p>
+        </aside>
+      </main>
+
+      <footer class="pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <span>&copy; 2026 <strong class="text-[var(--foreground)]">kundligpt.in</strong> — <span id="t-f-status">Available for purchase</span></span>
+        <span><span id="t-f-contact">Contact:</span> <a href="https://wa.me/917066777889" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline">+91 7066777889</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_RAW = '917066777889';
+    const PHONE_DISPLAY = '+91 7066777889';
+    let lang = 'en';
+
+    const dict = {
+      en: {
+        eyebrow: 'Domain Available for Purchase',
+        lead: 'This domain is available for purchase. For inquiries, please contact me at +91 7066777889.',
+        phoneLabel: 'WhatsApp / Call',
+        ctaWa: 'Inquire on WhatsApp',
+        ctaCall: 'Call Directly',
+        h1Title: 'AI + Vedic Brand',
+        h1Desc: 'Instant category clarity combining Kundli astrology with modern GPT technology.',
+        h2Title: 'Short & Memorable',
+        h2Desc: 'Easy to type, pronounce, and build brand recall across India.',
+        h3Title: 'Direct Ownership',
+        h3Desc: 'Speak directly with the owner on WhatsApp — no broker commission.',
+        formTitle: 'Send an Offer',
+        formSub: 'Your details open directly as a WhatsApp message to +91 7066777889.',
+        lblName: 'Your Name',
+        lblOffer: 'Offer Amount (Optional)',
+        lblMsg: 'Message',
+        submit: 'Continue to WhatsApp',
+        note: 'No form data is stored on any server. Fast, direct transfer available upon agreement.',
+        fStatus: 'Available for purchase',
+        fContact: 'Contact:',
+        copy: 'Copy',
+        copied: 'Copied!',
+        phName: 'e.g. Rahul Sharma',
+        phMsg: 'I would like to discuss purchasing kundligpt.in...'
+      },
+      hi: {
+        eyebrow: 'यह डोमेन बिक्री के लिए उपलब्ध है',
+        lead: 'यह डोमेन (kundligpt.in) खरीदने के लिए उपलब्ध है। किसी भी जानकारी या ऑफर के लिए कृपया +91 7066777889 पर संपर्क करें।',
+        phoneLabel: 'व्हाट्सएप / कॉल',
+        ctaWa: 'व्हाट्सएप पर संपर्क करें',
+        ctaCall: 'सीधे कॉल करें',
+        h1Title: 'AI + वैदिक ब्रांड',
+        h1Desc: 'कुंडली ज्योतिष और आधुनिक GPT तकनीक का शानदार और सटीक नाम।',
+        h2Title: 'छोटा और यादगार',
+        h2Desc: 'भारत में बोलने, लिखने और ब्रांड बनाने के लिए एकदम आसान।',
+        h3Title: 'मालिक से सीधी बात',
+        h3Desc: 'व्हाट्सएप पर सीधे मालिक से बात करें — कोई ब्रोकर कमीशन नहीं।',
+        formTitle: 'अपना ऑफर भेजें',
+        formSub: 'आपकी जानकारी सीधे +91 7066777889 पर व्हाट्सएप मैसेज में खुलेगी।',
+        lblName: 'आपका नाम',
+        lblOffer: 'ऑफर राशि (वैकल्पिक)',
+        lblMsg: 'संदेश',
+        submit: 'व्हाट्सएप पर भेजें',
+        note: 'कोई भी डेटा किसी सर्वर पर सेव नहीं होता। सहमति पर तुरंत डोमेन ट्रांसफर उपलब्ध है।',
+        fStatus: 'बिक्री के लिए उपलब्ध',
+        fContact: 'संपर्क:',
+        copy: 'कॉपी करें',
+        copied: 'कॉपी हो गया!',
+        phName: 'जैसे: राहुल शर्मा',
+        phMsg: 'मैं kundligpt.in डोमेन खरीदने के बारे में बात करना चाहता/चाहती हूँ...'
+      }
+    };
+
+    function setLang(next) {
+      lang = next;
+      const t = dict[next];
+      const activeCls = 'px-3 py-1 rounded-full font-medium transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idleCls = 'px-3 py-1 rounded-full font-medium transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      document.getElementById('btn-en').className = next === 'en' ? activeCls : idleCls;
+      document.getElementById('btn-hi').className = next === 'hi' ? activeCls : idleCls;
+
+      document.getElementById('t-eyebrow').textContent = t.eyebrow;
+      document.getElementById('t-lead').textContent = t.lead;
+      document.getElementById('t-phone-label').textContent = t.phoneLabel;
+      document.getElementById('t-cta-wa').textContent = t.ctaWa;
+      document.getElementById('t-cta-call').textContent = t.ctaCall;
+      document.getElementById('t-h1-title').textContent = t.h1Title;
+      document.getElementById('t-h1-desc').textContent = t.h1Desc;
+      document.getElementById('t-h2-title').textContent = t.h2Title;
+      document.getElementById('t-h2-desc').textContent = t.h2Desc;
+      document.getElementById('t-h3-title').textContent = t.h3Title;
+      document.getElementById('t-h3-desc').textContent = t.h3Desc;
+      document.getElementById('t-form-title').textContent = t.formTitle;
+      document.getElementById('t-form-sub').textContent = t.formSub;
+      document.getElementById('t-lbl-name').textContent = t.lblName;
+      document.getElementById('t-lbl-offer').textContent = t.lblOffer;
+      document.getElementById('t-lbl-msg').textContent = t.lblMsg;
+      document.getElementById('t-submit').textContent = t.submit;
+      document.getElementById('t-note').textContent = t.note;
+      document.getElementById('t-f-status').textContent = t.fStatus;
+      document.getElementById('t-f-contact').textContent = t.fContact;
+      document.getElementById('copy-btn').textContent = t.copy;
+      document.getElementById('buyer-name').placeholder = t.phName;
+      document.getElementById('buyer-msg').placeholder = t.phMsg;
+
+      const defaultMsg = next === 'hi'
+        ? 'नमस्ते, मैं kundligpt.in डोमेन खरीदने में रुचि रखता/रखती हूँ।'
+        : 'Hello, I am interested in purchasing the domain kundligpt.in.';
+      document.getElementById('wa-link').href =
+        'https://wa.me/' + PHONE_RAW + '?text=' + encodeURIComponent(defaultMsg);
+    }
+
+    function copyPhone() {
+      const btn = document.getElementById('copy-btn');
+      const done = () => {
+        btn.textContent = dict[lang].copied;
+        setTimeout(() => (btn.textContent = dict[lang].copy), 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE_DISPLAY).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+
+    function submitOffer(e) {
+      e.preventDefault();
+      const name = document.getElementById('buyer-name').value.trim();
+      const cur = document.getElementById('offer-cur').value;
+      const amt = document.getElementById('offer-amt').value.trim();
+      const msg = document.getElementById('buyer-msg').value.trim();
+
+      const lines = lang === 'hi'
+        ? ['नमस्ते, मैं kundligpt.in डोमेन खरीदने के लिए संपर्क कर रहा/रही हूँ।', 'नाम: ' + name]
+        : ['Hello, I am interested in purchasing the domain kundligpt.in.', 'Name: ' + name];
+      if (amt) lines.push((lang === 'hi' ? 'ऑफर राशि: ' : 'Offer: ') + cur + ' ' + amt);
+      if (msg) lines.push((lang === 'hi' ? 'संदेश: ' : 'Message: ') + msg);
+
+      const url = 'https://wa.me/' + PHONE_RAW + '?text=' + encodeURIComponent(lines.join('\n'));
+      const toast = document.getElementById('preview-toast');
+      toast.classList.remove('hidden');
+      toast.innerHTML = (lang === 'hi' ? 'तैयार व्हाट्सएप लिंक: ' : 'Prepared WhatsApp message: ') +
+        '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="underline text-[var(--primary)] font-medium">Open WhatsApp</a>';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
